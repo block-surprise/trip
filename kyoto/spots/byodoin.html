@@ -1,250 +1,31 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="https://trip.surge.f5.si/kyoto/favicon/2.png" type="image/png">
-<title>平等院鳳凰堂 | あっ、京都</title>
-
-<style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-}
-
-body{
-font-family:"Yu Mincho",serif;
-background:#f8f5ef;
-color:#333;
-line-height:2;
-}
-
-header{
-background:#111;
-padding:20px 8%;
-}
-
-.logo{
-color:white;
-font-size:2rem;
-font-weight:bold;
-text-decoration:none;
-white-space:nowrap;
-}
-
-.hero{
-height:60vh;
-background:
-linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
-url("../images/byodoin.jpg");
-
-background-size:cover;
-background-position:center;
-
-display:flex;
-justify-content:center;
-align-items:center;
-
-text-align:center;
-color:white;
-}
-
-.hero h1{
-font-size:4rem;
-}
-
-.hero p{
-margin-top:15px;
-font-size:1.2rem;
-}
-
-.article{
-max-width:900px;
-margin:auto;
-padding:80px 30px;
-}
-
-.article-date{
-color:#888;
-margin-bottom:30px;
-}
-
-.article h2{
-margin-top:50px;
-margin-bottom:15px;
-color:#8b0000;
-}
-
-.article p{
-margin-bottom:25px;
-font-size:1.1rem;
-}
-
-.article img{
-width:100%;
-border-radius:15px;
-margin:40px 0;
-}
-
-.quote{
-background:white;
-padding:30px;
-border-left:6px solid #8b0000;
-margin:40px 0;
-font-style:italic;
-}
-
-.back{
-display:inline-block;
-padding:12px 25px;
-background:#8b0000;
-color:white;
-text-decoration:none;
-border-radius:30px;
-margin-top:40px;
-}
-
-footer{
-background:#111;
-color:white;
-text-align:center;
-padding:40px;
-}
-
-@media(max-width:768px){
-
-.hero h1{
-font-size:2.5rem;
-}
-
-.hero p{
-font-size:1rem;
-}
-
-.logo{
-font-size:1.5rem;
-}
-
-}
-
-</style>
-</head>
-
-<body>
-
-<header>
-<a href="../index.html" class="logo">あっ、京都</a>
-</header>
-
-<section class="hero">
-
-<div>
-
-<h1>平等院鳳凰堂</h1>
-
-<p>
-10円玉にも描かれた世界遺産
-</p>
-
-</div>
-
-</section>
-
-<article class="article">
-
-
-
-<p>
-
-宇治市にある平等院鳳凰堂は、
-京都を代表する世界遺産のひとつです。
-
-池に映る優美な姿は、
-まるで極楽浄土を表現したかのような美しさです。
-
-</p>
-
-<img src="../images/byodoin.jpg" alt="平等院鳳凰堂">
-
-<h2>平等院鳳凰堂とは？</h2>
-
-<p>
-
-1052年、
-藤原頼通によって建立されました。
-
-鳳凰堂は10円硬貨のデザインにも採用されており、
-日本人なら誰もが一度は目にしたことがある建物です。
-
-</p>
-
-<div class="quote">
-
-水面に映る鳳凰堂は、
-千年前と変わらない美しさを今に伝えています。
-
-</div>
-
-<h2>見どころ</h2>
-
-<p>
-
-・国宝 鳳凰堂<br>
-・阿弥陀如来坐像<br>
-・平等院ミュージアム鳳翔館<br>
-・阿字池
-
-</p>
-
-<h2>おすすめ写真スポット</h2>
-
-<p>
-
-阿字池越しに見る鳳凰堂が定番です。
-
-晴れた日は建物が水面に映り、
-美しい写真を撮影できます。
-
-</p>
-
-<h2>おすすめの季節</h2>
-
-<p>
-
-春の桜、
-秋の紅葉が特に人気です。
-
-新緑の季節も美しく、
-一年中楽しめます。
-
-</p>
-
-<h2>宇治グルメも楽しもう</h2>
-
-<p>
-
-宇治といえば抹茶。
-
-周辺には抹茶スイーツや宇治茶専門店が多く、
-観光とあわせて楽しめます。
-
-</p>
-
-<a href="../index.html" class="back">
-
-← トップページへ戻る
-
-</a>
-
-</article>
-
-<footer>
-
-<p>© 2026 あっ、京都</p>
-
-</footer>
-
-</body>
-</html>
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0"><title>平等院｜あっ、京都</title>
+<meta name="description" content="平等院の見どころ・所要時間・おすすめの時期。">
+<style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:"Yu Mincho",serif;background:#f8f5ef;color:#333;line-height:1.9}
+header{position:fixed;top:0;width:100%;z-index:9;background:rgba(0,0,0,.5);backdrop-filter:blur(8px)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 8%}nav a{color:#fff;text-decoration:none}
+.logo{font-size:1.5rem;font-weight:bold}
+.hero{height:62vh;position:relative;background-size:cover;background-position:center}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.55))}
+.hero h1{position:absolute;left:8%;bottom:44px;color:#fff;font-size:clamp(2.4rem,8vw,4.4rem);z-index:1;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.tag{position:absolute;left:8%;bottom:118px;z-index:1;background:#8b0000;color:#fff;border-radius:999px;padding:4px 16px;font-size:.85rem}
+main{max-width:860px;margin:0 auto;padding:56px 22px 80px}
+.lead{font-size:1.2rem;margin-bottom:30px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:30px 0}
+.info div{background:#fff;border-radius:16px;padding:20px;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.info span{display:block;color:#8b0000;font-weight:bold;font-size:.85rem;margin-bottom:6px}
+h2{color:#8b0000;margin:40px 0 14px;font-size:1.7rem}
+.btn{display:inline-block;background:#8b0000;color:#fff;text-decoration:none;border-radius:999px;padding:14px 32px;margin:12px 10px 0 0;font-weight:bold}
+.btn.sub{background:#fff;color:#8b0000;border:2px solid #8b0000}
+.timeline{list-style:none}.timeline li{padding:12px 0 12px 24px;border-left:3px solid #d4af37;position:relative}
+.timeline li::before{content:"";position:absolute;left:-8px;top:20px;width:13px;height:13px;border-radius:50%;background:#8b0000}
+.timeline b{color:#8b0000;margin-right:10px}
+footer{background:#111;color:#fff;text-align:center;padding:44px}footer a{color:#fff}</style></head><body>
+<header><nav><a class="logo" href="../">あっ、京都</a><a href="../#guide">スポット一覧へ</a></nav></header>
+<div class="hero" style="background-image:url('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Phoenix_Hall_in_Byodo-in_Temple%2C_Ujirenge_Uji_city_2026.jpg/800px-Phoenix_Hall_in_Byodo-in_Temple%2C_Ujirenge_Uji_city_2026.jpg')"><span class="tag">寺社</span><h1>平等院</h1></div>
+<main><p class="lead">10円玉の鳳凰堂。宇治茶の街と合わせて日帰りに。</p>
+<div class="info"><div><span>エリア</span>宇治市</div><div><span>所要時間の目安</span>約1時間</div><div><span>おすすめの時期</span>藤の春、紅葉の秋</div></div>
+<h2>楽しみ方</h2><p>10円玉の鳳凰堂。宇治茶の街と合わせて日帰りに。混雑を避けるなら開門・開店直後か夕方が狙い目です。周辺のスポットと組み合わせると、移動の無駄なく回れます。拝観料や開門時間は季節や行事で変わることがあるので、出発前に公式情報を確認してください。</p>
+<h2>写真について</h2><p>トップの写真はWikimedia Commonsの画像を使用しています。</p>
+<a class="btn" href="https://www.google.com/maps/search/%E5%B9%B3%E7%AD%89%E9%99%A2%20%E4%BA%AC%E9%83%BD" target="_blank" rel="noopener">地図で見る</a>
+<a class="btn sub" href="../#guide">スポット一覧へ戻る</a></main><footer><a href="../">あっ、京都 トップへ戻る</a></footer></body></html>
