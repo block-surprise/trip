@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://trip.surge.f5.si/kyoto/sitemap.xml
