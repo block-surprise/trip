@@ -1,0 +1,164 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>京都旅行の計画｜天気・予算・持ち物・グルメ｜あっ、京都</title>
+<meta name="description" content="京都旅行の計画に必要な天気、予算シミュレーター、持ち物チェックリスト、グルメ、アクセスのコツ、よくある質問をまとめたページ。">
+<link rel="canonical" href="https://trip.surge.f5.si/kyoto/plan.html">
+<meta property="og:title" content="京都旅行の計画｜あっ、京都"><meta property="og:description" content="天気・予算・持ち物・グルメ・アクセスをまとめて確認。">
+<meta property="og:type" content="website"><meta property="og:url" content="https://trip.surge.f5.si/kyoto/plan.html">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Yu Mincho",serif;background:#f8f5ef;color:#333;overflow-x:hidden}
+header{position:fixed;top:0;width:100%;z-index:999;background:rgba(0,0,0,.45);backdrop-filter:blur(8px)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 8%}
+nav a{color:#fff;text-decoration:none}
+nav ul{display:flex;gap:20px;list-style:none}
+.logo{color:#fff;font-size:1.8rem;font-weight:bold}
+.hero{height:100vh;position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;animation:hero 18s infinite}
+.slide1{background-image:url('images/kyoto1.jpg');animation-delay:0s}
+.slide2{background-image:url('images/kyoto2.jpg');animation-delay:6s}
+.slide3{background-image:url('images/kyoto3.jpg');animation-delay:12s}
+@keyframes hero{0%{opacity:0;transform:scale(1)}10%,30%{opacity:1}30%{transform:scale(1.1)}40%,100%{opacity:0}}
+.overlay{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.hero-content{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+text-align:center;
+color:#fff;
+z-index:2;
+width:100%;
+padding:0 20px;
+}
+.hero-content h1{font-size:7rem;white-space:nowrap;}
+  @media(max-width:768px){.hero-content h1{font-size:3.8rem;white-space:nowrap;}}
+.hero-content a{display:inline-block;margin-top:20px;padding:14px 32px;background:#8b0000;color:#fff;text-decoration:none;border-radius:30px}
+section{padding:100px 10%}
+.section-title{text-align:center;margin-bottom:40px}
+.section-title h2{color:#8b0000;font-size:2.5rem}
+.fade{opacity:0;transform:translateY(40px);transition:1s}
+.fade.show{opacity:1;transform:none}
+.cards,.articles,.season-grid,.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.1)}
+.card img,.gallery img{width:100%;height:220px;object-fit:cover}
+.card div{padding:18px}
+.season{height:240px;color:#fff;display:flex;align-items:center;justify-content:center;border-radius:16px;background-size:cover;background-position:center;text-shadow:0 0 10px #000}
+.season-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:900px;margin:auto;}
+ @media(max-width:768px){.season-grid{grid-template-columns:1fr;}}
+.spring{background-image:url('images/spring.jpg')}
+.summer{background-image:url('images/summer.jpg')}
+.autumn{background-image:url('images/autumn.jpg')}
+.winter{background-image:url('images/winter.jpg')}
+.map{height:500px;background:#efe7d8;border-radius:20px;position:relative;border:4px solid #d4af37}
+.pin{position:absolute;background:#fff;padding:8px 12px;border-radius:20px}
+.p1{top:60%;left:55%}.p2{top:75%;left:60%}.p3{top:35%;left:20%}.p4{top:25%;left:40%}
+.gallery img{cursor:pointer;border-radius:12px}
+#lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);justify-content:center;align-items:center;z-index:9999}
+#lightbox img{max-width:90%;max-height:90%}
+#close{position:absolute;top:20px;right:30px;color:#fff;font-size:50px;cursor:pointer}
+.sakura{position:fixed;top:-20px;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+footer{background:#111;color:#fff;text-align:center;padding:50px}
+a{text-decoration:none;color:inherit;display:block;} .map-wrapper{border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.15);}
+.map-wrapper iframe{width:100%;height:600px;border:none;}
+
+@media(max-width:768px){
+
+    .map-wrapper iframe{
+        height:450px;
+    }
+
+}
+  #kyoto-map{
+height:700px;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+@media(max-width:768px){
+
+#kyoto-map{
+height:500px;
+}
+
+}
+
+.course{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.course .card div{padding:26px}
+.timeline{list-style:none;margin-top:14px}
+.timeline li{padding:11px 0 11px 22px;border-left:3px solid #d4af37;position:relative;line-height:1.7}
+.timeline li::before{content:"";position:absolute;left:-8px;top:17px;width:13px;height:13px;border-radius:50%;background:#8b0000}
+.timeline b{color:#8b0000;margin-right:8px}
+.chips{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-bottom:26px}
+.chips button{border:2px solid #8b0000;background:#fff;color:#8b0000;border-radius:999px;padding:9px 20px;font-weight:bold;cursor:pointer;font-family:inherit}
+.chips button.on{background:#8b0000;color:#fff}
+.spot{background:#fff;border-radius:16px;padding:24px;box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.spot h3{color:#8b0000;margin-bottom:8px}.spot p{line-height:1.8;color:#555}
+.spot .tag{display:inline-block;background:#f3e9d2;color:#7a5b12;border-radius:999px;padding:3px 12px;font-size:.8rem;margin-bottom:10px}
+.panel{background:#fff;border-radius:20px;padding:32px;box-shadow:0 10px 30px rgba(0,0,0,.08);max-width:860px;margin:0 auto}
+.panel label{display:flex;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid #f0ead9;font-size:1.05rem;cursor:pointer}
+.panel input[type=checkbox]{width:22px;height:22px;accent-color:#8b0000}
+.budget-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid #f0ead9;flex-wrap:wrap}
+.budget-row select,.budget-row input{padding:10px 14px;border:2px solid #e5dcc4;border-radius:12px;font-size:1rem;font-family:inherit}
+.total{font-size:1.7rem;font-weight:bold;color:#8b0000;text-align:right;margin-top:18px}
+.wxnow{text-align:center}.wxnow .t{font-size:4.6rem;font-weight:bold;color:#8b0000;line-height:1.1}
+.wxhours{display:flex;gap:9px;overflow-x:auto;margin-top:20px;padding-bottom:4px}
+.wxhours div{flex:0 0 auto;background:#f8f5ef;border-radius:14px;padding:12px 15px;text-align:center;min-width:66px}
+.wxhours span{display:block;font-size:.78rem;color:#888}.wxhours b{display:block;margin-top:5px}
+details{background:#fff;border-radius:16px;padding:20px 26px;margin-bottom:13px;box-shadow:0 6px 18px rgba(0,0,0,.06);max-width:860px;margin-left:auto;margin-right:auto}
+summary{font-weight:bold;color:#8b0000;cursor:pointer;font-size:1.08rem}
+details p{line-height:1.9;color:#555;margin-top:12px}
+@media(max-width:768px){nav ul{display:none}section{padding:70px 6%}}
+</style></head><body>
+<header><nav><div class="logo"><a href="./" style="color:#fff">あっ、京都</a></div><ul><li><a href="./">トップ</a></li><li><a href="spots/">スポット</a></li><li><a href="#weather">天気</a></li><li><a href="#budget">予算</a></li></ul></nav></header>
+<section style="padding-top:150px"><div class="section-title"><h2>京都旅行の計画</h2><p>天気・予算・持ち物・グルメをまとめて確認</p></div></section>
+<section id="gourmet" class="fade"><div class="section-title"><h2>京都グルメ</h2></div>
+<div class="cards"><div class="spot"><h3>湯豆腐・湯葉</h3><p>南禅寺周辺が発祥の地。精進料理のやさしい味わい。</p></div><div class="spot"><h3>京野菜とおばんざい</h3><p>万願寺とうがらし、九条ねぎ、賀茂なす。家庭料理のおばんざいが並ぶ店へ。</p></div><div class="spot"><h3>抹茶スイーツ</h3><p>宇治抹茶のパフェやかき氷。祇園・嵐山に名店が多い。</p></div><div class="spot"><h3>にしんそば</h3><p>甘辛く炊いた身欠きにしんをのせた、京都ならではのそば。</p></div><div class="spot"><h3>京ラーメン</h3><p>背脂醤油、こってり鶏白湯など、実はラーメン激戦区。</p></div><div class="spot"><h3>和菓子と京菓子</h3><p>生八つ橋、阿闍梨餅、季節の上生菓子をお土産に。</p></div></div></section><section id="weather" class="fade"><div class="section-title"><h2>今日の京都の天気</h2></div>
+<div class="panel wxnow"><div class="t" id="wxT">--°</div><p id="wxM">読み込み中…</p><div class="wxhours" id="wxH"></div></div></section><section id="access" class="fade"><div class="section-title"><h2>アクセス・移動のコツ</h2></div>
+<div class="cards">
+<div class="spot"><h3>京都駅から</h3><p>市バスが網の目のように走る。ただし観光シーズンは渋滞しやすいので、地下鉄・阪急・京阪と組み合わせるのが近道。</p></div>
+<div class="spot"><h3>バス・地下鉄1日券</h3><p>何度も乗り降りする日はお得。買う前に、その日の移動回数を数えてみて。</p></div>
+<div class="spot"><h3>歩くのが一番</h3><p>東山エリア（清水〜祇園〜八坂）は徒歩圏内。坂と石畳が多いので歩きやすい靴で。</p></div>
+<div class="spot"><h3>混雑を避ける</h3><p>人気スポットは開門直後か夕方が狙い目。昼のピークを外すだけで景色が変わる。</p></div>
+</div></section><section id="budget" class="fade"><div class="section-title"><h2>予算シミュレーター</h2></div>
+<div class="panel">
+<div class="budget-row"><span>宿泊（1泊あたり）</span><select id="bStay"><option value="0">日帰り</option><option value="8000">ビジネス・ゲストハウス 約8,000円</option><option value="18000" selected>ホテル 約18,000円</option><option value="45000">旅館・ラグジュアリー 約45,000円</option></select></div>
+<div class="budget-row"><span>泊数</span><input type="number" id="bNights" value="1" min="0" max="14"></div>
+<div class="budget-row"><span>食事（1日あたり）</span><select id="bFood"><option value="4000">節約 約4,000円</option><option value="8000" selected>標準 約8,000円</option><option value="20000">贅沢 約20,000円</option></select></div>
+<div class="budget-row"><span>日数</span><input type="number" id="bDays" value="2" min="1" max="14"></div>
+<div class="budget-row"><span>拝観料・交通・お土産（合計）</span><input type="number" id="bEtc" value="8000" min="0" step="1000"></div>
+<div class="total" id="bTotal"></div>
+<p style="color:#888;text-align:right;margin-top:6px">※ 現地での目安。交通費（新幹線・飛行機）は含みません。</p>
+</div></section><section id="checklist" class="fade"><div class="section-title"><h2>持ち物チェックリスト</h2></div>
+<div class="panel" id="checkPanel"></div></section><section id="faq" class="fade"><div class="section-title"><h2>よくある質問</h2></div>
+<details><summary>ベストシーズンはいつ？</summary><p>桜の春（3月下旬〜4月上旬）と紅葉の秋（11月中旬〜12月上旬）が二大シーズン。青もみじの初夏と、雪化粧の冬も静かでおすすめです。</p></details>
+<details><summary>何日あれば楽しめる？</summary><p>王道スポットなら1〜2日。エリアごとに分けて回るなら3日以上あると、朝の寺社の静けさまで味わえます。</p></details>
+<details><summary>着物レンタルは？</summary><p>祇園・嵐山・清水周辺にレンタル店が多く、当日返却が基本。坂道が多いので、歩き慣れた靴の用意も忘れずに。</p></details>
+<details><summary>写真撮影のマナーは？</summary><p>祇園の私道など撮影禁止の場所があります。舞妓さん・芸妓さんを追いかけて撮るのは厳禁。表示をよく確認しましょう。</p></details>
+</section>
+<footer><a href="./" style="color:#fff">あっ、京都 トップへ戻る</a></footer>
+<script>
+document.getElementById('spotChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+document.querySelectorAll('#spotChips button').forEach(x=>x.classList.toggle('on',x===b));
+document.querySelectorAll('#spotGrid .spot').forEach(s=>s.style.display=(b.dataset.cat==='all'||s.dataset.cat===b.dataset.cat)?'':'none');});
+(async()=>{try{const u='https://api.open-meteo.com/v1/forecast?latitude=35.01&longitude=135.77&current=temperature_2m,weather_code,relative_humidity_2m&hourly=temperature_2m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=2';
+const d=await(await fetch(u)).json(),W={0:'快晴',1:'晴れ',2:'晴れ時々曇り',3:'曇り',45:'霧',51:'小雨',61:'雨',63:'雨',65:'大雨',71:'雪',80:'にわか雨',95:'雷雨'};
+document.getElementById('wxT').textContent=Math.round(d.current.temperature_2m)+'°';
+document.getElementById('wxM').textContent='京都市 ・ '+(W[d.current.weather_code]||'')+' ・ 最高'+Math.round(d.daily.temperature_2m_max[0])+'° / 最低'+Math.round(d.daily.temperature_2m_min[0])+'° ・ 降水確率（最大）'+d.daily.precipitation_probability_max[0]+'% ・ 湿度'+d.current.relative_humidity_2m+'%';
+const nowH=new Date().getHours();
+document.getElementById('wxH').innerHTML=d.hourly.time.slice(nowH,nowH+12).map((x,i)=>'<div><span>'+(i===0?'今':x.slice(11,16))+'</span><b>'+Math.round(d.hourly.temperature_2m[nowH+i])+'°</b></div>').join('');
+}catch(e){document.getElementById('wxM').textContent='天気を取得できませんでした。'}})();
+const calc=()=>{const v=id=>+document.getElementById(id).value||0;
+const total=v('bStay')*v('bNights')+v('bFood')*v('bDays')+v('bEtc');
+document.getElementById('bTotal').textContent='合計 約 '+total.toLocaleString()+' 円';};
+['bStay','bNights','bFood','bDays','bEtc'].forEach(id=>document.getElementById(id).addEventListener('input',calc));calc();
+(()=>{const items=['歩きやすい靴','モバイルバッテリー','折りたたみ傘','小銭（拝観料・お賽銭用）','エコバッグ（お土産用）','カメラ・スマホの空き容量','季節に合わせた上着','交通系ICカード','御朱印帳','ハンカチ・ティッシュ'];
+const saved=JSON.parse(localStorage.getItem('kyoto_check')||'[]');
+const panel=document.getElementById('checkPanel');
+panel.innerHTML=items.map((t,i)=>'<label><input type="checkbox" data-i="'+i+'" '+(saved.includes(i)?'checked':'')+'>'+t+'</label>').join('');
+panel.addEventListener('change',()=>{const a=[...panel.querySelectorAll('input:checked')].map(x=>+x.dataset.i);
+localStorage.setItem('kyoto_check',JSON.stringify(a));});})();
+</script></body></html>

@@ -1,222 +1,118 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="https://trip.surge.f5.si/kyoto/favicon/2.png" type="image/png">
-  <link rel="apple-touch-icon" href="https://trip.surge.f5.si/kyoto/favicon/2.png">
-<title>観光スポット一覧 | あっ、京都</title>
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>京都スポット図鑑 全21件｜あっ、京都</title>
+<meta name="description" content="清水寺、伏見稲荷大社、金閣寺、嵐山など京都の人気スポット21件を写真付きで紹介。各スポットの詳細ページへ。">
+<link rel="canonical" href="https://trip.surge.f5.si/kyoto/spots/">
+<meta property="og:title" content="京都スポット図鑑｜あっ、京都"><meta property="og:type" content="website">
 <style>
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-}
-body{
-font-family:"Yu Mincho",serif;
-background:#f8f5ef;
-color:#333;
-}
-header{
-background:#111;
-padding:20px 8%;
-}
-.logo{
-color:white;
-text-decoration:none;
-font-size:2rem;
-font-weight:bold;
-}
-.hero{
-height:40vh;
-background:
-linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
-url("../images/spots-hero.jpg");
-background-size:cover;
-background-position:center;
-display:flex;
-justify-content:center;
-align-items:center;
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Yu Mincho",serif;background:#f8f5ef;color:#333;overflow-x:hidden}
+header{position:fixed;top:0;width:100%;z-index:999;background:rgba(0,0,0,.45);backdrop-filter:blur(8px)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 8%}
+nav a{color:#fff;text-decoration:none}
+nav ul{display:flex;gap:20px;list-style:none}
+.logo{color:#fff;font-size:1.8rem;font-weight:bold}
+.hero{height:100vh;position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;animation:hero 18s infinite}
+.slide1{background-image:url('images/kyoto1.jpg');animation-delay:0s}
+.slide2{background-image:url('images/kyoto2.jpg');animation-delay:6s}
+.slide3{background-image:url('images/kyoto3.jpg');animation-delay:12s}
+@keyframes hero{0%{opacity:0;transform:scale(1)}10%,30%{opacity:1}30%{transform:scale(1.1)}40%,100%{opacity:0}}
+.overlay{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.hero-content{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
 text-align:center;
-color:white;
-}
-.hero h1{
-font-size:4rem;
-}
-.container{
-max-width:1200px;
-margin:auto;
-padding:80px 30px;
-}
-.category{
-margin-bottom:80px;
-}
-.category h2{
-color:#8b0000;
-margin-bottom:30px;
-font-size:2rem;
-}
-.grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-gap:25px;
-}
-.card{
-background:white;
-border-radius:18px;
-overflow:hidden;
-box-shadow:0 10px 25px rgba(0,0,0,.08);
-transition:.3s;
-}
-.card:hover{
-transform:translateY(-8px);
-}
-.card img{
+color:#fff;
+z-index:2;
 width:100%;
-height:220px;
-object-fit:cover;
+padding:0 20px;
 }
-.card-content{
-padding:20px;
+.hero-content h1{font-size:7rem;white-space:nowrap;}
+  @media(max-width:768px){.hero-content h1{font-size:3.8rem;white-space:nowrap;}}
+.hero-content a{display:inline-block;margin-top:20px;padding:14px 32px;background:#8b0000;color:#fff;text-decoration:none;border-radius:30px}
+section{padding:100px 10%}
+.section-title{text-align:center;margin-bottom:40px}
+.section-title h2{color:#8b0000;font-size:2.5rem}
+.fade{opacity:0;transform:translateY(40px);transition:1s}
+.fade.show{opacity:1;transform:none}
+.cards,.articles,.season-grid,.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.1)}
+.card img,.gallery img{width:100%;height:220px;object-fit:cover}
+.card div{padding:18px}
+.season{height:240px;color:#fff;display:flex;align-items:center;justify-content:center;border-radius:16px;background-size:cover;background-position:center;text-shadow:0 0 10px #000}
+.season-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:900px;margin:auto;}
+ @media(max-width:768px){.season-grid{grid-template-columns:1fr;}}
+.spring{background-image:url('images/spring.jpg')}
+.summer{background-image:url('images/summer.jpg')}
+.autumn{background-image:url('images/autumn.jpg')}
+.winter{background-image:url('images/winter.jpg')}
+.map{height:500px;background:#efe7d8;border-radius:20px;position:relative;border:4px solid #d4af37}
+.pin{position:absolute;background:#fff;padding:8px 12px;border-radius:20px}
+.p1{top:60%;left:55%}.p2{top:75%;left:60%}.p3{top:35%;left:20%}.p4{top:25%;left:40%}
+.gallery img{cursor:pointer;border-radius:12px}
+#lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);justify-content:center;align-items:center;z-index:9999}
+#lightbox img{max-width:90%;max-height:90%}
+#close{position:absolute;top:20px;right:30px;color:#fff;font-size:50px;cursor:pointer}
+.sakura{position:fixed;top:-20px;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+footer{background:#111;color:#fff;text-align:center;padding:50px}
+a{text-decoration:none;color:inherit;display:block;} .map-wrapper{border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.15);}
+.map-wrapper iframe{width:100%;height:600px;border:none;}
+
+@media(max-width:768px){
+
+    .map-wrapper iframe{
+        height:450px;
+    }
+
 }
-.card-content h3{
-margin-bottom:10px;
+  #kyoto-map{
+height:700px;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 10px 30px rgba(0,0,0,.15);
 }
-.card-content p{
-margin-bottom:15px;
+
+@media(max-width:768px){
+
+#kyoto-map{
+height:500px;
 }
-.card-content a{
-display:inline-block;
-padding:10px 18px;
-background:#8b0000;
-color:white;
-text-decoration:none;
-border-radius:25px;
+
 }
-footer{
-background:#111;
-color:white;
-text-align:center;
-padding:40px;
-}
-</style>
-</head>
-<body>
-<header>
-<a href="../index.html" class="logo">
-あっ、京都
-</a>
-</header>
-<section class="hero">
-<div>
-<h1>観光スポット一覧</h1>
-<p>京都を代表する名所を巡ろう</p>
-</div>
-</section>
-<div class="container">
-<div class="category">
-<h2>🏯 寺院</h2>
-<div class="grid">
-<div class="card">
-<img src="../images/kiyomizu.jpg">
-<div class="card-content">
-<h3>清水寺</h3>
-<p>京都を代表する世界遺産。</p>
-<a href="kiyomizu.html">詳細を見る</a>
-</div>
-</div>
-<div class="card">
-<img src="../images/kinkaku.jpg">
-<div class="card-content">
-<h3>金閣寺</h3>
-<p>黄金に輝く京都の象徴。</p>
-<a href="kinkakuji.html">詳細を見る</a>
-</div>
-</div>
-<div class="card">
-<img src="../images/article1.jpg">
-<div class="card-content">
-<h3>銀閣寺</h3>
-<p>わび・さびの美を感じる名所。</p>
-<a href="ginkakuji.html">詳細を見る</a>
-</div>
-</div>
-<div class="card">
-<img src="../images/toji.jpg">
-<div class="card-content">
-<h3>東寺</h3>
-<p>日本一高い五重塔。</p>
-<a href="toji.html">詳細を見る</a>
-</div>
-</div>
-<div class="card">
-<img src="../images/byodoin.jpg">
-<div class="card-content">
-<h3>平等院鳳凰堂</h3>
-<p>10円玉で有名な世界遺産。</p>
-<a href="byodoin.html">詳細を見る</a>
-</div>
-</div>
-</div>
-</div>
-<div class="category">
-<h2>⛩️ 神社</h2>
-<div class="grid">
-<div class="card">
-<img src="../images/fushimi.jpg">
-<div class="card-content">
-<h3>伏見稲荷大社</h3>
-<p>千本鳥居が続く人気スポット。</p>
-<a href="fushimi.html">詳細を見る</a>
-</div>
-</div>
-<div class="card">
-<img src="../images/kitano.jpg">
-<div class="card-content">
-<h3>北野天満宮</h3>
-<p>学問の神様を祀る神社。</p>
-<a href="kitano.html">詳細を見る</a>
-</div>
-</div>
-</div>
-</div>
-<div class="category">
-<h2>🏰 歴史スポット</h2>
-<div class="grid">
-<div class="card">
-<img src="../images/nijo.jpg">
-<div class="card-content">
-<h3>二条城</h3>
-<p>徳川家康ゆかりの名城。</p>
-<a href="nijo.html">詳細を見る</a>
-</div>
-</div>
-<div class="card">
-<img src="../images/gosho.jpg">
-<div class="card-content">
-<h3>京都御所</h3>
-<p>歴代天皇が暮らした宮殿。</p>
-<a href="gosho.html">詳細を見る</a>
-</div>
-</div>
-</div>
-</div>
-<div class="category">
-<h2>🌳 自然・景観</h2>
-<div class="grid">
-<div class="card">
-<img src="../images/arashiyama.jpg">
-<div class="card-content">
-<h3>嵐山</h3>
-<p>竹林と渡月橋の絶景。</p>
-<a href="arashiyama.html">詳細を見る</a>
-</div>
-</div>
-</div>
-</div>
-</div>
-<footer>
-© 2026 あっ、京都
-</footer>
-</body>
-</html>
+
+.course{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.course .card div{padding:26px}
+.timeline{list-style:none;margin-top:14px}
+.timeline li{padding:11px 0 11px 22px;border-left:3px solid #d4af37;position:relative;line-height:1.7}
+.timeline li::before{content:"";position:absolute;left:-8px;top:17px;width:13px;height:13px;border-radius:50%;background:#8b0000}
+.timeline b{color:#8b0000;margin-right:8px}
+.chips{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-bottom:26px}
+.chips button{border:2px solid #8b0000;background:#fff;color:#8b0000;border-radius:999px;padding:9px 20px;font-weight:bold;cursor:pointer;font-family:inherit}
+.chips button.on{background:#8b0000;color:#fff}
+.spot{background:#fff;border-radius:16px;padding:24px;box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.spot h3{color:#8b0000;margin-bottom:8px}.spot p{line-height:1.8;color:#555}
+.spot .tag{display:inline-block;background:#f3e9d2;color:#7a5b12;border-radius:999px;padding:3px 12px;font-size:.8rem;margin-bottom:10px}
+.panel{background:#fff;border-radius:20px;padding:32px;box-shadow:0 10px 30px rgba(0,0,0,.08);max-width:860px;margin:0 auto}
+.panel label{display:flex;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid #f0ead9;font-size:1.05rem;cursor:pointer}
+.panel input[type=checkbox]{width:22px;height:22px;accent-color:#8b0000}
+.budget-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid #f0ead9;flex-wrap:wrap}
+.budget-row select,.budget-row input{padding:10px 14px;border:2px solid #e5dcc4;border-radius:12px;font-size:1rem;font-family:inherit}
+.total{font-size:1.7rem;font-weight:bold;color:#8b0000;text-align:right;margin-top:18px}
+.wxnow{text-align:center}.wxnow .t{font-size:4.6rem;font-weight:bold;color:#8b0000;line-height:1.1}
+.wxhours{display:flex;gap:9px;overflow-x:auto;margin-top:20px;padding-bottom:4px}
+.wxhours div{flex:0 0 auto;background:#f8f5ef;border-radius:14px;padding:12px 15px;text-align:center;min-width:66px}
+.wxhours span{display:block;font-size:.78rem;color:#888}.wxhours b{display:block;margin-top:5px}
+details{background:#fff;border-radius:16px;padding:20px 26px;margin-bottom:13px;box-shadow:0 6px 18px rgba(0,0,0,.06);max-width:860px;margin-left:auto;margin-right:auto}
+summary{font-weight:bold;color:#8b0000;cursor:pointer;font-size:1.08rem}
+details p{line-height:1.9;color:#555;margin-top:12px}
+@media(max-width:768px){nav ul{display:none}section{padding:70px 6%}}
+</style></head><body>
+<header><nav><div class="logo"><a href="../" style="color:#fff">あっ、京都</a></div><ul><li><a href="../">トップ</a></li><li><a href="../plan.html">旅行の計画</a></li></ul></nav></header>
+<section style="padding-top:150px"><div class="section-title"><h2>スポット図鑑</h2><p>京都の人気スポット21件</p></div>
+<div class="cards"><a class="spot" data-cat="寺社" href="kiyomizu.html" style="text-decoration:none;color:inherit;display:block"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Kiyomizu-dera%2C_Kyoto%2C_November_2016_-02.jpg/500px-Kiyomizu-dera%2C_Kyoto%2C_November_2016_-02.jpg" alt="清水寺" loading="lazy" style="width:100%;height:180px;object-fit:cover;border-radius:12px;margin-bottom:14px" onerror="this.remove()"><span class="tag">寺社</span><h3>清水寺</h3><p>舞台から京都の街を一望。早朝は人が少なく、参道の店が開く前の静けさが味わえる。</p><p style="color:#8b0000;font-weight:bold;margin-top:10px">詳しく見る →</p></a><a class="spot" data-cat="寺社" href="fushimi-inari.html" style="text-decoration:none;color:inherit;display:block"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Fushimiinari-taisha%2C_gehaiden-1.jpg/500px-Fushimiinari-taisha%2C_gehaiden-1.jpg" alt="伏見稲荷大社" loading="lazy" style="width:100%;height:180px;object-fit:cover;border-radius:12px;margin-bottom:14px" onerror="this.remove()"><span class="tag">寺社</span><h3>伏見稲荷大社</h3><p>千本鳥居で知られる稲荷の総本宮。山頂まで約2時間、途中のお茶屋で休憩を。</p><p style="color:#8b0000;font-weight:bold;margin-top:10px">詳しく見る →</p></a><a class="spot" data-cat="寺社" href="kinkakuji.html" style="text-decoration:none;color:inherit;display:block"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Kinkaku-ji_2015.JPG/500px-Kinkaku-ji_2015.JPG" alt="金閣寺" loading="lazy" style="width:100%;height:180px;object-fit:cover;border-radius:12px;margin-bottom:14px" onerror="this.remove()"><span class="tag">寺社</span><h3>金閣寺</h3><p>金色に輝く舎利殿が鏡湖池に映る、京都を代表する景色。</p><p style="color:#8b0000;font-weight:bold;margin-top:10px">詳しく見る →</p></a><a class="spot" data-cat="寺社" href="ginkakuji.html" style="text-decoration:none;color:inherit;display:block"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Ginkakuji_Kyoto03-r.jpg/500px-Ginkakuji_Kyoto03-r.jpg" alt="銀閣寺" loading="lazy" style="width:100%;height:180px;object-fit:cover;border-radius:12px;margin-bottom:14px" onerror="this.remove()"><span class="tag">寺社</span><h3>銀閣寺</h3><p>わび・さびの美意識が生まれた東山文化の中心。哲学の道と合わせて。</p><p style="color:#8b0000;font-weight:bold;margin-top:10px">詳しく見る →</p></a><a class="spot" data-cat="寺社" href="ryoanji.html" style="text-decoration:none;color:inherit;display:block"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Kare-sansui_zen_garden%2C_Ry%C5%8Dan-ji%2C_Kyoto_20190416_1.jpg/500px-Kare-sansui_zen_garden%2C_Ry%C5%8Dan-ji%2C_Kyoto_20190416_1.jpg" alt="龍安寺" loading="lazy" style="width:100%;height:180px;object-fit:cover;border-radius:12px;margin-bottom:14px" onerror="this.remove()"><span class="tag">寺社</span><h3>龍安寺</h3><p>15個の石のうち、どこから見ても1つ隠れる石庭で有名。</p><p style="color:#8b0000;font-weight:bold;margin-top:10px">詳しく見る →</p></a><a class="spot" data-cat="自然" href="arashiyama.html" style="text-decoration:none;color:inherit;display:block"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Arashiyama_%288741759830%29.jpg/500px-Arashiyama_%288741759830%29.jpg" alt="嵐山・竹林の小径" loading="lazy" style="width:100%;height:180px;object-fit:cover;border-radius:12px;margin-bottom:14px" onerror="this.remove()"><span class="tag">自然</span><h3>嵐山・竹林の小径</h3><p>空を覆う竹の緑と、渡月橋から見る桂川の流れ。</p><p style="color:#8b0000;font-weight:bold;margin-top:10px">詳しく見る →</p></a><a class="spot" data-cat="自然" href="tetsugaku.html" style="text-decoration:none;color:inherit;display:block"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Path_of_Philosophy_%283612088653%29.jpg/500px-Path_of_Philosophy_%283612088653%29.jpg" alt="哲学の道" loading="lazy" style="width:100%;height:180px;object-fit:cover;border-radius:12px;margin-bottom:14px" onerror="this.remove()"><span class="tag">自然</span><h3>哲学の道</h3><p>琵琶湖疏水沿いの遊歩道。春は桜、秋は紅葉のトンネルになる。</p><p style="color:#8b0000;font-weight:bold;margin-top:10px">詳しく見る →</p></a><a class="spot" data-cat="街歩き" href="gion.html" style="text-decoration:none;color:inherit;display:block"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/150124_Gion_Kyoto_Japan01s3.jpg/500px-150124_Gion_Kyoto_Japan01s3.jpg" alt="祇園・花見小路" loading="lazy" style="width:100%;height:180px;object-fit:cover;border-radius:12px;margin-bottom:14px" onerror="this.remove()"><span class="tag">街歩き</span><h3>祇園・花見小路</h3><p>石畳と町家が続く花街。夕方、舞妓さんの姿に出会えることも。</p><p style="color:#8b0000;font-weight:bold;margin-top:10px">詳しく見る →</p></a><a class="spot" data-cat="街歩き" href="nishiki.html" style="text-decoration:none;color:inherit;display:block"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Nishiki_Ichiba_by_matsuyuki.jpg/500px-Nishiki_Ichiba_by_matsuyuki.jpg" alt="錦市場" loading="lazy" style="width:100%;height:180px;object-fit:cover;border-radius:12px;margin-bottom:14px" onerror="this.remove()"><span class="tag">街歩き</span><h3>錦市場</h3><p>「京の台所」。湯葉、漬物、だし巻き玉子を食べ歩きできる商店街。</p><p style="color:#8b0000;font-weight:bold;margin-top:10px">詳しく見る →</p></a><a class="spot" data-cat="街歩き" href="nijo.html" style="text-decoration:none;color:inherit;display:block"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Kara-mon_%28Nijo_Castle%29_20260922c.jpg/500px-Kara-mon_%28Nijo_Castle%29_20260922c.jpg" alt="二条城" loading="lazy" style="width:100%;height:180px;object-fit:cover;border-radius:12px;margin-bottom:14px" onerror="this.remove()"><span class="tag">街歩き</span><h3>二条城</h3><p>徳川家康が築いた城。うぐいす張りの廊下と障壁画が見どころ。</p><p style="color:#8b0000;font-weight:bold;margin-top:10px">詳しく見る →</p></a><a class="spot" data-cat="街歩き" href="kyoto-station.html" style="text-decoration:none;color:inherit;display:block"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Kyoto-STA_Central.jpg/500px-Kyoto-STA_Central.jpg" alt="京都駅" loading="lazy" style="width:100%;height:180px;object-fit:cover;border-radius:12px;margin-bottom:14px" onerror="this.remove()"><span class="tag">街歩き</span><h3>京都駅</h3><p>ガラスと鉄骨の大空間。屋上からは京都タワーと街並みが見渡せる。</p><p style="color:#8b0000;font-weight:bold;margin-top:10px">詳しく見る →</p></a><a class="spot" data-cat="寺社" href="sanjusangendo.html" style="text-decoration:none;color:inherit;display:block"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Sanjusangendo_2022.jpg/500px-Sanjusangendo_2022.jpg" alt="三十三間堂" loading="lazy" style="width:100%;height:180px;object-fit:cover;border-radius:12px;margin-bottom:14px" onerror="this.remove()"><span class="tag">寺社</span><h3>三十三間堂</h3><p>1001体の千手観音像が並ぶ圧巻の堂内。通し矢の舞台としても知られる。</p><p style="color:#8b0000;font-weight:bold;margin-top:10px">詳しく見る →</p></a><a class="spot" data-cat="寺社" href="nanzenji.html" style="text-decoration:none;color:inherit;display:block"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/251213_Nanzen-ji_Kyoto_Japan01s3.jpg/500px-251213_Nanzen-ji_Kyoto_Japan01s3.jpg" alt="南禅寺" loading="lazy" style="width:100%;height:180px;object-fit:cover;border-radius:12px;margin-bottom:14px" onerror="this.remove()"><span class="tag">寺社</span><h3>南禅寺</h3><p>巨大な三門とレンガの水路閣。湯豆腐の名店が集まるエリア。</p><p style="color:#8b0000;font-weight:bold;margin-top:10px">詳しく見る →</p></a><a class="spot" data-cat="寺社" href="kifune.html" style="text-decoration:none;color:inherit;display:block"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Kibune_Shinto_Shrine001.jpg/500px-Kibune_Shinto_Shrine001.jpg" alt="貴船神社" loading="lazy" style="width:100%;height:180px;object-fit:cover;border-radius:12px;margin-bottom:14px" onerror="this.remove()"><span class="tag">寺社</span><h3>貴船神社</h3><p>水の神様を祀る山あいの神社。夏は川床料理で涼める。</p><p style="color:#8b0000;font-weight:bold;margin-top:10px">詳しく見る →</p></a><a class="spot" data-cat="寺社" href="kurama.html" style="text-decoration:none;color:inherit;display:block"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Kurama-dera_sanmon.jpg/500px-Kurama-dera_sanmon.jpg" alt="鞍馬寺" loading="lazy" style="width:100%;height:180px;object-fit:cover;border-radius:12px;margin-bottom:14px" onerror="this.remove()"><span class="tag">寺社</span><h3>鞍馬寺</h3><p>天狗伝説の山。貴船まで山道を歩くハイキングコースも人気。</p><p style="color:#8b0000;font-weight:bold;margin-top:10px">詳しく見る →</p></a><a class="spot" data-cat="寺社" href="byodoin.html" style="text-decoration:none;color:inherit;display:block"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Phoenix_Hall_in_Byodo-in_Temple%2C_Ujirenge_Uji_city_2026.jpg/500px-Phoenix_Hall_in_Byodo-in_Temple%2C_Ujirenge_Uji_city_2026.jpg" alt="平等院" loading="lazy" style="width:100%;height:180px;object-fit:cover;border-radius:12px;margin-bottom:14px" onerror="this.remove()"><span class="tag">寺社</span><h3>平等院</h3><p>10円玉の鳳凰堂。宇治茶の街と合わせて日帰りに。</p><p style="color:#8b0000;font-weight:bold;margin-top:10px">詳しく見る →</p></a><a class="spot" data-cat="自然" href="amanohashidate.html" style="text-decoration:none;color:inherit;display:block"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Amanohashidate_view_from_Kasamatsu_Park01s3s4410.jpg/500px-Amanohashidate_view_from_Kasamatsu_Park01s3s4410.jpg" alt="天橋立" loading="lazy" style="width:100%;height:180px;object-fit:cover;border-radius:12px;margin-bottom:14px" onerror="this.remove()"><span class="tag">自然</span><h3>天橋立</h3><p>日本三景のひとつ。股のぞきで見る砂州は天に架かる橋のよう。</p><p style="color:#8b0000;font-weight:bold;margin-top:10px">詳しく見る →</p></a><a class="spot" data-cat="寺社" href="kitano.html" style="text-decoration:none;color:inherit;display:block"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Main_Shrine%2C_Kitano-tenmangu-No4-2020-07.jpg/500px-Main_Shrine%2C_Kitano-tenmangu-No4-2020-07.jpg" alt="北野天満宮" loading="lazy" style="width:100%;height:180px;object-fit:cover;border-radius:12px;margin-bottom:14px" onerror="this.remove()"><span class="tag">寺社</span><h3>北野天満宮</h3><p>学問の神様・菅原道真を祀る。梅苑と、毎月25日の天神市が有名。</p><p style="color:#8b0000;font-weight:bold;margin-top:10px">詳しく見る →</p></a><a class="spot" data-cat="寺社" href="shimogamo.html" style="text-decoration:none;color:inherit;display:block"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/R%C5%8Dmon%2C_Shimogamo-jinja.jpg/500px-R%C5%8Dmon%2C_Shimogamo-jinja.jpg" alt="下鴨神社" loading="lazy" style="width:100%;height:180px;object-fit:cover;border-radius:12px;margin-bottom:14px" onerror="this.remove()"><span class="tag">寺社</span><h3>下鴨神社</h3><p>糺の森に包まれた世界遺産。みたらし団子発祥の地とも。</p><p style="color:#8b0000;font-weight:bold;margin-top:10px">詳しく見る →</p></a><a class="spot" data-cat="寺社" href="kamigamo.html" style="text-decoration:none;color:inherit;display:block"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Kamo-wakeikazuchi-jinja18n4272.jpg/500px-Kamo-wakeikazuchi-jinja18n4272.jpg" alt="上賀茂神社" loading="lazy" style="width:100%;height:180px;object-fit:cover;border-radius:12px;margin-bottom:14px" onerror="this.remove()"><span class="tag">寺社</span><h3>上賀茂神社</h3><p>京都最古の神社の一つ。葵祭の舞台で、広い境内が清々しい。</p><p style="color:#8b0000;font-weight:bold;margin-top:10px">詳しく見る →</p></a><a class="spot" data-cat="寺社" href="toji.html" style="text-decoration:none;color:inherit;display:block"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Toji_2015.JPG/500px-Toji_2015.JPG" alt="東寺" loading="lazy" style="width:100%;height:180px;object-fit:cover;border-radius:12px;margin-bottom:14px" onerror="this.remove()"><span class="tag">寺社</span><h3>東寺</h3><p>高さ約55mの五重塔は日本一の高さ。毎月21日の弘法市も賑わう。</p><p style="color:#8b0000;font-weight:bold;margin-top:10px">詳しく見る →</p></a></div></section>
+<footer><a href="../" style="color:#fff">あっ、京都 トップへ戻る</a></footer></body></html>
